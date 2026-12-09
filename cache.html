@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wobkot PS4 Host Cache</title>
+<title>Wobkot PS4 9.00 - 14.02</title>
 <style>
 *{
     box-sizing:border-box;
@@ -26,12 +26,21 @@ body{
 }
 #cache-box{
     width:min(680px, 92vw);
-    padding:36px 32px;
+    padding:32px;
     text-align:center;
     background:rgba(15, 23, 42, 0.85);
     border:1px solid #1e293b;
     border-radius:18px;
     box-shadow:0 24px 50px rgba(0, 0, 0, 0.5);
+}
+.host-logo{
+    display:block;
+    max-height:64px;
+    max-width:200px;
+    width:auto;
+    height:auto;
+    margin:0 auto 12px;
+    object-fit:contain;
 }
 h1{
     margin:0 0 6px;
@@ -42,7 +51,7 @@ h1{
 }
 #subtitle{
     margin:0 0 28px;
-    color:#38bdf8;
+    color:#f81414;
     font-size:13px;
     font-weight:700;
     letter-spacing:0.1em;
@@ -106,13 +115,14 @@ h1{
 </head>
 <body>
 <div id="cache-box">
-    <h1>Wobkot PS4 Host</h1>
-    <p id="subtitle">Offline Cache</p>
+    <img src="IMG.jpg" alt="Wobkot PS4 Host Logo" class="host-logo">
+  <h1>SUREND GAME PS4 WOBKOT</h1>
+    <p id="subtitle">SERVICE PS3 PS4 PS5 &amp; ISI GAME PS3 PS4 PS5</p>
     <div id="status">Preparing cache...</div>
     <div id="detail"></div>
     <div class="bar"><div id="fill"></div></div>
     <div id="percent">0%</div>
-    <a id="back" href="index.html">Back to Wobkot</a>
+    <a id="back" href="index.html">Back to Menu</a>
 </div>
 
 <script>
