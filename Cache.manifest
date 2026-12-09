@@ -4,7 +4,7 @@ CACHE MANIFEST
 CACHE:
 index.html
 cache.html
-logo.jpg
+IMG.jpg
 src/main.js
 src/misc.js
 src/userland.js
