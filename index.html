@@ -1,309 +1,308 @@
 <!DOCTYPE html>
-<html lang="en" manifest="Cache.manifest">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wobkot PS4 Host</title>
-<script>
-      if (window.applicationCache && window.applicationCache.status === window.applicationCache.UNCACHED) {
-        window.location.replace("cache.html");
-      }
-</script>
+<title>PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by MGstore</title>
 <style>
-*{box-sizing:border-box}
-html,body{
-  margin:0;
-  min-height:100%;
-  background:#070a10;
-  background-image:radial-gradient(circle at 50% 0%, #111d35 0%, #070a10 70%);
-  color:#f1f5f9;
-  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-}
-body{
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-}
-h1{
-  font-size:28px;
-  margin:0 0 4px;
-  color:#f8fafc;
-  font-weight:700;
-  letter-spacing:-0.02em;
-}
-#stage{
-  font-size:20px;
-  padding:12px 16px;
-  border-radius:10px;
-  margin-bottom:14px;
-  background:#0f172a;
-  border:1px solid #1e293b;
-  border-left:5px solid #38bdf8;
-}
-#stage.ok{
-  background:#0b2218;
-  border-color:#14532d;
-  border-left-color:#22c55e;
-  color:#bbf7d0;
-}
-#stage.bad{
-  background:#1e1b2e;
-  border-color:#312e81;
-  border-left-color:#6366f1;
-  color:#e0e7ff;
-}
-#scr{
-  font-size:14px;
-  color:#64748b;
-  margin:0 0 10px;
-  white-space:pre;
-  overflow:hidden;
-  min-height:1.3em;
-}
-#nav{display:none !important;margin:0 0 14px}
-#nav a{
-  display:inline-block;
-  margin:0 12px 8px 0;
-  padding:10px 18px;
-  background:#0f172a;
-  border:1px solid #334155;
-  border-radius:10px;
-  color:#e2e8f0;
-  text-decoration:none;
-  font-size:18px;
-  transition:all .15s ease;
-}
-#nav a.primary{border-color:#38bdf8;background:#1e3a5f;color:#e0f2fe}
-#nav a.hot{border-color:#475569;background:#1e293b;color:#f1f5f9}
-#nav a.one{
-  display:block;
-  font-size:26px;
-  font-weight:700;
-  padding:18px 24px;
-  margin:0 0 12px;
-  border-color:#38bdf8;
-  background:#1e3a5f;
-  color:#e0f2fe;
-}
-#nav a.one.hot{border-color:#475569;background:#1e293b;color:#f1f5f9}
-body.quiet #nav a.extra{display:none}
-#nav a:focus{outline:3px solid #38bdf8;outline-offset:2px}
-#arm{font-size:24px;padding:24px 6px;color:#fbbf24}
-#wrap{overflow-x:auto;display:none !important}
-table{border-collapse:collapse;width:100%;min-width:640px}
-thead th{
-  position:sticky;
-  top:0;
-  background:#0f172a;
-  color:#94a3b8;
-  text-align:left;
-  font-size:15px;
-  padding:10px 12px;
-  border-bottom:1px solid #1e293b;
-  z-index:2;
-}
-td{padding:10px 12px;vertical-align:top;border-bottom:1px solid #1e293b}
-td.n{width:2.6em;color:#64748b;font-size:15px}
-td.k{width:12em;color:#e2e8f0;font-weight:700}
-td.k .cls{display:block;color:#64748b;font-weight:400;font-size:14px}
-td.st{width:4.6em;font-weight:700;font-size:22px}
-td.st.PASS{color:#22c55e}
-td.st.FAIL{color:#94a3b8}
-td.st.SKIP{color:#eab308}
-td.st.RUN{color:#38bdf8}
-td.d{color:#cbd5e1;font-size:17px;word-break:break-word;white-space:pre-wrap}
-td.d .why{color:#cbd5e1}
-td.d .note{color:#38bdf8;display:block;font-size:15px}
-td.d .pu{color:#64748b;display:block;font-size:14px;margin-top:3px}
-td.d .ev{color:#475569;display:block;font-size:14px;margin-top:3px}
+  :root {
+    --bg-base: #060913;
+    --ps-blue: #0070d1;
+    --ps-cyan: #00d2ff;
+    --ps-glow: rgba(0, 112, 209, 0.35);
+    --card-bg: rgba(14, 20, 36, 0.72);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --ok-color: #10b981;
+    --ok-bg: rgba(16, 185, 129, 0.14);
+    --warn-color: #f59e0b;
+  }
 
-body.quiet h1,
-body.quiet #wrap,
-body.quiet #stage,
-body.quiet td.d .pu,
-body.quiet td.d .ev{display:none}
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-body.quiet #scr{
-  box-sizing:border-box;
-  width:auto;
-  max-width:none;
-  height:auto;
-  overflow:auto;
-  font-size:14px;
-  line-height:1.35;
-  color:#e2e8f0;
-  background:inherit;
-  border:1px solid #1e293b;
-  box-shadow:none;
-  border-radius:8px;
-  padding:10px;
-  margin:8px;
-  display:block;
-  min-height:0;
-  flex:1;
-  overflow-y:auto;
-  overflow-x:hidden;
-  font-family:monospace;
-  white-space:pre-wrap;
-}
-body.quiet tr:not(.r-FAIL) td.d .note{display:none}
-body.quiet tr:not(.r-FAIL) td.d > span:first-child{
-  display:box;
-  overflow:hidden;
-  -webkit-line-clamp:1;
-  -webkit-box-orient:vertical;
-}
-body.quiet #stage{font-size:30px}
+  html, body {
+    min-height: 100vh;
+    background-color: var(--bg-base);
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(0, 112, 209, 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 85% 85%, rgba(0, 210, 255, 0.14) 0%, transparent 45%),
+      linear-gradient(180deg, #070b17 0%, #04060d 100%);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    overflow: hidden;
+  }
 
-#main-content{
-  position:relative;
-  min-width:0;
-  min-height:0;
-  width:100%;
-  height:100%;
-  overflow:hidden;
-  box-sizing:border-box;
-}
-#main-content > .app-view{
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  height:100%;
-  box-sizing:border-box;
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .3s ease-in-out;
-}
-#main-content > .app-view.selected{
-  opacity:1 !important;
-  pointer-events:auto !important;
-}
-#console-view{
-  display:flex;
-  flex-direction:column;
-  align-items:stretch;
-  overflow:hidden;
-}
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
 
-/* Layout Utama Modern Card */
-body.quiet{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  width:100%;
-  height:100vh;
-  padding:24px 16px 64px;
-  margin:0;
-  overflow:hidden;
-}
-body.quiet #Header{
-  display:block;
-  width:min(680px, 92vw);
-  padding:32px 28px 22px;
-  text-align:center;
-  background:rgba(15, 23, 42, 0.85);
-  border:1px solid #1e293b;
-  border-bottom:none;
-  border-radius:18px 18px 0 0;
-  box-shadow:0 20px 50px rgba(0, 0, 0, 0.45);
-}
-body.quiet #Header h1{
-  display:block;
-  margin:0 0 6px;
-  color:#f8fafc;
-  font-size:clamp(24px, 4.5vw, 32px);
-  font-weight:800;
-  letter-spacing:-0.02em;
-}
-body.quiet #Header p{
-  margin:0;
-  color:#38bdf8;
-  font-size:13px;
-  font-weight:700;
-  letter-spacing:0.08em;
-  text-transform:uppercase;
-}
-body.quiet #main-content{
-  width:min(680px, 92vw);
-  height:92px;
-  background:rgba(15, 23, 42, 0.85);
-  border:1px solid #1e293b;
-  border-top:1px solid rgba(51, 65, 85, 0.5);
-  border-radius:0 0 18px 18px;
-  box-shadow:0 24px 50px rgba(0, 0, 0, 0.5);
-}
-#scr,#console{display:none !important}
-#liveLog{
-  position:absolute;
-  z-index:1000;
-  top:50%;
-  left:24px;
-  right:24px;
-  transform:translateY(-50%);
-  box-sizing:border-box;
-  height:auto;
-  min-height:42px;
-  line-height:42px;
-  overflow:hidden;
-  white-space:nowrap;
-  text-overflow:ellipsis;
-  text-align:center;
-  padding:0 16px;
-  background:#090e1a;
-  border:1px solid #1e293b;
-  border-radius:10px;
-  color:#e2e8f0;
-  font:600 14px/42px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  pointer-events:none;
-}
-footer{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  padding:14px 12px;
-  text-align:center;
-  background:rgba(7, 10, 16, 0.9);
-  border-top:1px solid #131c2e;
-  color:#64748b;
-  font-size:12px;
-  letter-spacing:0.03em;
-}
+  body.quiet {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding: 1.5rem;
+    position: relative;
+  }
+
+  #Header {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .brand-logo {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    padding: 4px;
+    background: linear-gradient(135deg, var(--ps-cyan), var(--ps-blue));
+    box-shadow: 0 0 25px rgba(0, 210, 255, 0.45), 0 8px 20px rgba(0, 0, 0, 0.6);
+    margin-bottom: 0.9rem;
+    transition: transform 0.3s ease;
+  }
+
+  #Header .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: rgba(0, 112, 209, 0.18);
+    border: 1px solid rgba(0, 210, 255, 0.35);
+    color: var(--ps-cyan);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    box-shadow: 0 0 20px rgba(0, 112, 209, 0.25);
+  }
+
+  #Header .badge .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: hwb(120 2% 3%);
+    box-shadow: 0 0 8px var(--ps-cyan);
+    animation: pulse 1.6s infinite ease-in-out;
+  }
+
+  #Header h1 {
+    font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #ffffff 30%, #7dd3fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 10px 30px rgba(0, 112, 209, 0.2);
+  }
+
+  #Header .subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 0.35rem;
+  }
+
+  #Header .subtitle a {
+    color: #f87171;
+    text-decoration: none;
+    margin: 0 6px;
+    font-weight: 600;
+  }
+
+  #Header .subtitle a:hover {
+    text-decoration: underline;
+  }
+
+  #main-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 680px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 1.75rem 2rem;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow:
+      0 25px 50px -12px rgba(0, 0, 0, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  #main-content::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 15%;
+    right: 15%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--ps-cyan), var(--ps-blue), transparent);
+  }
+
+  #msgs {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 62px;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    background: rgba(6, 10, 20, 0.65);
+    border: 1px solid rgba(0, 210, 255, 0.22);
+    color: #e0f2fe;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 0.3px;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.4);
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 999px;
+    margin-top: 1.25rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .ps-symbols {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1.25rem;
+    color: rgba(148, 163, 184, 0.35);
+    font-size: 0.95rem;
+    user-select: none;
+  }
+
+  footer {
+    position: fixed;
+    bottom: 14px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    z-index: 2;
+    letter-spacing: 0.3px;
+  }
+
+  footer span {
+    color: var(--ps-cyan);
+    font-weight: 600;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+  }
 </style>
+<script>
+var uaFull = navigator.userAgent;
+var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+var isPS4 = match !== null;
+var fwVersion = isPS4 ? match[1] : "Unknown";
+var fwNum = parseFloat(fwVersion);
+
+function onScriptError() {
+    msgs.innerHTML = "Content not Found! - Clear Browser Data and Re-Install Cache ...";
+}
+
+if (!isPS4) {
+    document.addEventListener("DOMContentLoaded", () => {
+        msgs.innerHTML = "Only for PS4 with Firmware 5.05 and 7.00 to 14.02";
+    });
+} else {
+    if (window.applicationCache.status == '0') {
+        if (fwNum == 5.05 || fwNum == 5.07) {
+            window.location.replace("cache505.html");
+        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+            window.location.replace("cache700.html");
+        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            window.location.replace("cachewobkot.html");
+        } else {
+            document.addEventListener("DOMContentLoaded", () => {
+                msgs.innerHTML = 'Unsupported Firmware: <span style="color: red;">' + fwVersion + '</span>';
+            });
+        }
+    } else {
+        if (fwNum == 5.05 || fwNum == 5.07) {
+            var script = document.createElement('script');
+            script.src = "505/exploit.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 7.00 && fwNum <= 8.52) {
+            var script = document.createElement('script');
+            script.type = 'module';
+            script.src = "700/alert.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            var script = document.createElement('script');
+            script.src = "wobkot/main.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+    }
+}
+</script>
 </head>
-
 <body class="quiet">
-<div id="Header">
-  <h1>Wobkot PS4 Host</h1>
-  <p>PlayStation 4 WebKit &amp; Kernel Exploit Host</p>
-</div>
-<div id="main-content">
-  <div id="console-view" class="app-view selected">
-    
-    <h1>Wobkot</h1>
-    <div id="reboot"></div>
-    <div id="verdict"></div>
-    <div id="danger"></div>
-    <div id="stage">Starting WebKit...</div>
-    <div id="vitals"></div>
-    <div id="cfg"></div>
-    <pre id="early"></pre>
-    <div id="nav"></div>
-    <div hidden id="arm"></div>
-    <div id="wrap">
-      <table><thead><tr><th>#</th><th>test</th><th>st</th><th>result</th></tr></thead><tbody id="rows"></tbody></table>
-    </div>
-    <div id="tally"></div>
-    <div id="summary"></div>
+  <div id="Header">
+    <img src="logo.png" alt="MG Store Logo" class="brand-logo">
+    <div class="badge"><span class="dot"></span> PS4 [5.05] 7.00 - 14.02</div>
+    <h1 class="title">FW GoldHEN Host by GamerHack</h1>
+    <p class="subtitle">
+      Special Thanks to:
+      <a href="https://twitter.com/_AlAzif">@_AlAzif</a>
+      ChendoChap
+      <a href="https://x.com/Kameleonre_">@Kameleonre_</a>
+      SiSTR0 Abc ...
+    </p>
   </div>
-  <div id="liveLog" role="status" aria-live="polite">Starting WebKit...</div>
-</div>
-<pre id="scr" aria-label="Host log" hidden></pre>
-<div id="console" hidden></div>
-<footer>Designed by Karo Sharifi</footer>
-<script src="src/main.js" defer></script>
-</body>
 
+  <div id="main-content">
+    <div id="msgs">Loading GoldHEN v2.4b18.14... Please Wait</div>
+    <div class="progress-track">
+      <div class="progress-bar"></div>
+    </div>
+    <div class="ps-symbols">
+      <span>&#9651;</span>
+      <span>&#9711;</span>
+      <span>&#10005;</span>
+      <span>&#9633;</span>
+    </div>
+  </div>
+
+  <footer>
+    <p>Powered by <span>MGstore</span></p>
+  </footer>
+</body>
 </html>
