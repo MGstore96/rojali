@@ -14,9 +14,6 @@
     --card-border: rgba(255, 255, 255, 0.08);
     --text-main: #f1f5f9;
     --text-muted: #94a3b8;
-    --ok-color: #10b981;
-    --ok-bg: rgba(16, 185, 129, 0.14);
-    --warn-color: #f59e0b;
   }
 
   * {
@@ -28,7 +25,7 @@
   html, body {
     min-height: 100vh;
     background-color: var(--bg-base);
-    background-image:
+    background-image: 
       radial-gradient(circle at 15% 15%, rgba(0, 112, 209, 0.22) 0%, transparent 45%),
       radial-gradient(circle at 85% 85%, rgba(0, 210, 255, 0.14) 0%, transparent 45%),
       linear-gradient(180deg, #070b17 0%, #04060d 100%);
@@ -42,7 +39,7 @@
     content: "";
     position: fixed;
     inset: 0;
-    background-image:
+    background-image: 
       linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
     background-size: 40px 40px;
@@ -55,7 +52,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;
+    height: 100vh;
     padding: 1.5rem;
     position: relative;
   }
@@ -65,7 +62,7 @@
     position: relative;
     z-index: 2;
     text-align: center;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -110,30 +107,13 @@
   }
 
   #Header h1 {
-    font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+    font-size: clamp(1.5rem, 3.5vw, 2.3rem);
     font-weight: 800;
     letter-spacing: -0.5px;
     background: linear-gradient(135deg, #ffffff 30%, #7dd3fc 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     text-shadow: 0 10px 30px rgba(0, 112, 209, 0.2);
-  }
-
-  #Header .subtitle {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    margin-top: 0.35rem;
-  }
-
-  #Header .subtitle a {
-    color: #f87171;
-    text-decoration: none;
-    font-weight: 600;
-    margin: 0 6px;
-  }
-
-  #Header .subtitle a:hover {
-    color: var(--ps-cyan);
   }
 
   /* Kartu Status Utama */
@@ -145,10 +125,10 @@
     background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 20px;
-    padding: 1.75rem 2rem;
+    padding: 2rem;
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    box-shadow:
+    box-shadow: 
       0 25px 50px -12px rgba(0, 0, 0, 0.7),
       inset 0 1px 0 rgba(255, 255, 255, 0.1);
   }
@@ -180,6 +160,9 @@
     text-align: center;
     letter-spacing: 0.3px;
     box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   .progress-track {
@@ -214,11 +197,19 @@
     font-size: 0.82rem;
     z-index: 2;
     letter-spacing: 0.3px;
+    padding: 0 1rem;
   }
 
-  footer span {
+  footer a {
     color: var(--ps-cyan);
+    text-decoration: none;
     font-weight: 600;
+    margin: 0 4px;
+    transition: color 0.2s ease;
+  }
+
+  footer a:hover {
+    color: #ffffff;
   }
 
   @keyframes pulse {
@@ -226,117 +217,50 @@
     50% { opacity: 0.4; transform: scale(0.85); }
   }
 </style>
-<script>
-(function () {
-  var cacheDone = false;
-
-  function setMsg(text) {
-    var msgsEl = document.getElementById("msgs");
-    if (msgsEl) {
-      msgsEl.innerHTML = text;
-    }
-  }
-
-  function setProgress(pct) {
-    var bar = document.getElementById("cacheBar");
-    if (bar) {
-      var clamped = Math.max(0, Math.min(100, pct));
-      bar.style.width = clamped + "%";
-    }
-  }
-
-  function onCacheProgress(e) {
-    if (cacheDone) return;
-    var pct = 0;
-    if (e && e.total && e.total > 0) {
-      pct = Math.round((e.loaded / e.total) * 100);
-    }
-    setMsg("Installing Offline Cache: " + pct + "%");
-    setProgress(pct);
-  }
-
-  function onCacheComplete() {
-    if (cacheDone) return;
-    cacheDone = true;
-    setProgress(100);
-    setMsg("Cache Installed Successfully ✔");
-    setTimeout(function () {
-      setMsg("Now Close And Re-Open Your Browser ...");
-    }, 1500);
-  }
-
-  function onCacheError() {
-    if (cacheDone) return;
-    setMsg("Error Installing Cache! - Clear and Re-Open Your Browser ...");
-  }
-
-  function initCache() {
-    var appCache = window.applicationCache;
-    if (!appCache) {
-      setMsg("Application Cache Not Supported on This Browser.");
-      return;
-    }
-
-    if (appCache.status === appCache.UNCACHED) {
-      setMsg("Starting Cache Installation...");
-    } else if (appCache.status === appCache.DOWNLOADING) {
-      setMsg("Installing Offline Cache...");
-    } else if (appCache.status === appCache.UPDATEREADY) {
-      try {
-        appCache.swapCache();
-      } catch (err) {}
-      onCacheComplete();
-      return;
-    } else if (appCache.status === appCache.IDLE) {
-      setProgress(100);
-      setMsg("Cache Already Installed ✔");
-      return;
-    }
-
-    appCache.addEventListener("progress", onCacheProgress, false);
-    appCache.addEventListener("cached", onCacheComplete, false);
-    appCache.addEventListener("updateready", function () {
-      try {
-        appCache.swapCache();
-      } catch (err) {}
-      onCacheComplete();
-    }, false);
-    appCache.addEventListener("noupdate", function () {
-      if (!cacheDone) {
-        setProgress(100);
-        setMsg("Cache Up to Date ✔");
-      }
-    }, false);
-    appCache.addEventListener("error", onCacheError, false);
-  }
-
-  document.addEventListener("DOMContentLoaded", initCache);
-})();
-</script>
 </head>
 <body class="quiet">
+<script>
+history.replaceState(null,null,'index.html');
+var histlength=history.length;
+history.go(-histlength);
+
+function DLProgress(e){
+    var Percent = (Math.round(e.loaded / e.total * 100));
+    window.msgs.innerHTML = "Installing Offline Cache: " + Percent + "%";
+    var bar = document.getElementById("cacheBar");
+    if (bar) { bar.style.width = Percent + "%"; }
+}
+
+function DisplayCacheProgress(){
+    var bar = document.getElementById("cacheBar");
+    if (bar) { bar.style.width = "100%"; }
+    window.msgs.innerHTML = "Cache Installed Successfully ✔";
+    setTimeout(function(){
+        window.msgs.innerHTML = "Now Close And Re-Open Your Browser ...";
+    },1500);
+}
+
+window.applicationCache.addEventListener("progress",DLProgress,false);
+window.applicationCache.oncached=function(e){DisplayCacheProgress();};
+window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
+window.applicationCache.onerror=function(e){window.msgs.innerHTML="Error Installing Cache! - Clear and Re-Open Your Browser ...";};
+</script>
+
   <div id="Header">
-    <img src="logo.png" alt="MG Store Logo" class="brand-logo">
-    <div class="badge"><span class="dot"></span> PS4 [5.05] 7.00 - 14.02</div>
+    <img src="logo.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'">
+    <div class="badge"><span class="dot"></span> OFFLINE CACHE INSTALLER</div>
     <h1 class="title">PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host by GamerHack</h1>
-    <p class="subtitle">
-      Special Thanks to:
-      <a href="https://twitter.com/_AlAzif">@_AlAzif</a>
-      ChendoChap
-      <a href="https://x.com/Kameleonre_">@Kameleonre_</a>
-      SiSTR0 Abc ...
-    </p>
   </div>
 
   <div id="main-content">
     <div id="msgs">Starting Cache Installation...</div>
     <div class="progress-track">
-      <div class="progress-bar" id="cacheBar"></div>
+      <div id="cacheBar" class="progress-bar"></div>
     </div>
   </div>
 
   <footer>
-    <p>Powered by <span>MGstore</span></p>
+    <p>Special Thanks to: <a href="https://twitter.com/_AlAzif">@_AlAzif</a> • ChendoChap • <a href="https://x.com/Kameleonre_">@Kameleonre_</a> • SiSTR0 • Abc ...</p>
   </footer>
 </body>
 </html>
